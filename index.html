@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Rishi Fashion Collection</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f4ef;color:#171717}
+    .top{background:#171717;color:#fff;text-align:center;padding:9px;font-size:13px}
+    header{background:#fff;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+    .logo{font-family:Georgia,serif;font-size:28px;font-weight:bold}.sub{font-size:11px;letter-spacing:3px}
+    nav a{margin:0 10px;color:#171717;text-decoration:none;font-size:14px}
+    .hero{padding:70px 7%;background:linear-gradient(120deg,#242424,#777);color:white;min-height:430px;display:flex;align-items:center}
+    .hero h1{font:60px Georgia,serif;margin:10px 0}.hero span{color:#d8bd87}.hero p{font-size:18px}
+    .btn{border:0;background:#d8bd87;color:#111;padding:14px 25px;font-weight:bold;cursor:pointer;border-radius:3px}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;padding:25px 6%;text-align:center}
+    .features div{padding:10px;border-right:1px solid #ddd}.features div:last-child{border:0}
+    .section{padding:55px 7%}.title{text-align:center;font:38px Georgia,serif;margin-bottom:35px}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:#fff;padding:20px;border-radius:10px}.pic{height:210px;background:linear-gradient(135deg,#ddd,#aaa);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:48px}
+    .price{font-size:20px;font-weight:bold;margin:10px 0}.card button{width:100%}
+    footer{background:#171717;color:#fff;text-align:center;padding:35px}
+    @media(max-width:700px){nav{display:none}.hero h1{font-size:42px}.features,.products{grid-template-columns:1fr}.features div{border-right:0;border-bottom:1px solid #ddd}}
+  </style>
+</head>
+<body>
+  <div class="top">FREE SHIPPING ON PREPAID ORDERS ABOVE ₹999</div>
+  <header>
+    <div><div class="logo">THE RISHI</div><div class="sub">FASHION COLLECTION</div></div>
+    <nav><a href="#">HOME</a><a href="#products">SHOP</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <small>NEW COLLECTION</small>
+      <h1>ELEVATE<br>YOUR <span>STYLE</span></h1>
+      <p>Premium Quality. Modern Designs. Made for You.</p>
+      <a href="#products"><button class="btn">SHOP NOW →</button></a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div>🚚<br><b>FREE SHIPPING</b><br>Orders above ₹999</div>
+    <div>★<br><b>PREMIUM QUALITY</b><br>Best quality products</div>
+    <div>↩<br><b>EASY RETURNS</b><br>7 days easy returns</div>
+    <div>☎<br><b>24/7 SUPPORT</b><br>We're here to help</div>
+  </section>
+
+  <section class="section" id="products">
+    <h2 class="title">EXPLORE OUR COLLECTION</h2>
+    <div class="products">
+      <div class="card">
+        <div class="pic">👕</div><h3>Oversized Graphic Tee</h3>
+        <div class="price">₹699</div>
+        <button class="btn" onclick="pay(699,'Oversized Graphic Tee')">BUY NOW</button>
+      </div>
+      <div class="card">
+        <div class="pic">👔</div><h3>Linen Premium Shirt</h3>
+        <div class="price">₹899</div>
+        <button class="btn" onclick="pay(899,'Linen Premium Shirt')">BUY NOW</button>
+      </div>
+      <div class="card">
+        <div class="pic">🎒</div><h3>Minimalist Backpack</h3>
+        <div class="price">₹799</div>
+        <button class="btn" onclick="pay(799,'Minimalist Backpack')">BUY NOW</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" style="background:#fff;text-align:center">
+    <h2 class="title">THE RISHI</h2>
+    <p>Trendy. Premium. Affordable.<br>Made to match your style.</p>
+  </section>
+
+  <footer id="contact">© 2026 The Rishi Fashion Collection · support@therishi.in</footer>
+
+<script>
+  // IMPORTANT: Replace this with your Razorpay TEST or LIVE Key ID.
+  // Never put your Razorpay Key Secret in this file.
+  const RAZORPAY_KEY_ID = "YOUR_RAZORPAY_KEY_ID";
+
+  function pay(amount, product) {
+    if (RAZORPAY_KEY_ID === "YOUR_RAZORPAY_KEY_ID") {
+      alert("Razorpay Key ID add karo. Is file me RAZORPAY_KEY_ID replace karo.");
+      return;
+    }
+
+    const options = {
+      key: RAZORPAY_KEY_ID,
+      amount: amount * 100,
+      currency: "INR",
+      name: "The Rishi Fashion Collection",
+      description: product,
+      image: "",
+      handler: function (response) {
+        alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+        // Production website me payment ko server par verify karna zaroori hai.
+      },
+      prefill: {
+        name: "",
+        email: "",
+        contact: ""
+      },
+      theme: {color: "#171717"}
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.on("payment.failed", function (response) {
+      alert("Payment failed: " + response.error.description);
+    });
+    rzp.open();
+  }
+</script>
+</body>
+</html>
